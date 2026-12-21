@@ -71,7 +71,8 @@ import kotlinx.coroutines.launch
      }){Text("Enviar")}
     }
    }
-   "CRM"->CrmScreen(dao)\n   "Agentes"->LazyColumn(Modifier.weight(1f).padding(16.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){items(agents,key={it.id}){agent->ListItem(headlineContent={Text(agent.displayName)},supportingContent={Text(agent.specialty)},trailingContent={AssistChip(onClick={},label={Text(agent.status)})})}}
+   "CRM"->CrmScreen(dao)
+   "Agentes"->LazyColumn(Modifier.weight(1f).padding(16.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){items(agents,key={it.id}){agent->ListItem(headlineContent={Text(agent.displayName)},supportingContent={Text(agent.specialty)},trailingContent={AssistChip(onClick={},label={Text(agent.status)})})}}
    "Aprovações"->{
     val approvals by dao.observeApprovals().collectAsState(initial=emptyList())
     LazyColumn(Modifier.weight(1f).padding(16.dp)){if(approvals.isEmpty())item{Text("Nenhuma aprovação pendente.")};items(approvals,key={it.id}){approval->Card(Modifier.padding(bottom=8.dp)){Column(Modifier.padding(12.dp)){Text(approval.actionType,style=MaterialTheme.typography.labelSmall);Text(approval.summary);Text("A decisão apenas registra a revisão; não executa a ação externa.",style=MaterialTheme.typography.bodySmall);Row(horizontalArrangement=Arrangement.spacedBy(8.dp)){Button(onClick={scope.launch{dao.reviewApproval(approval.id,"APPROVED");dao.insertAudit(AuditEventEntity(actor="admin",action="APPROVAL_GRANTED",target=approval.id.toString()))}}){Text("Aprovar")};OutlinedButton(onClick={scope.launch{dao.reviewApproval(approval.id,"REJECTED");dao.insertAudit(AuditEventEntity(actor="admin",action="APPROVAL_REJECTED",target=approval.id.toString()))}}){Text("Rejeitar")}}}}}}
