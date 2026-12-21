@@ -4,8 +4,8 @@ import androidx.room.Index
 import androidx.room.PrimaryKey
 @Entity(tableName="chat_messages",indices=[Index("createdAt")])
 data class ChatMessageEntity(@PrimaryKey(autoGenerate=true) val id:Long=0,val role:String,val content:String,val createdAt:Long=System.currentTimeMillis(),val deliveryState:String="LOCAL")
-@Entity(tableName="leads",indices=[Index("email"),Index("phone"),Index("country"),Index("permissionStatus")])
-data class LeadEntity(@PrimaryKey(autoGenerate=true) val id:Long=0,val name:String="",val email:String="",val phone:String="",val country:String="",val language:String="",val source:String="",val permissionStatus:String="UNKNOWN",val optOut:Boolean=false,val createdAt:Long=System.currentTimeMillis(),val updatedAt:Long=System.currentTimeMillis())
+@Entity(tableName="leads",indices=[Index(value=["email"],unique=true),Index(value=["phone"],unique=true),Index("country"),Index("permissionStatus")])
+data class LeadEntity(@PrimaryKey(autoGenerate=true) val id:Long=0,val name:String="",val email:String?=null,val phone:String?=null,val country:String="",val language:String="",val source:String="",val permissionStatus:String="UNKNOWN",val optOut:Boolean=false,val createdAt:Long=System.currentTimeMillis(),val updatedAt:Long=System.currentTimeMillis())
 @Entity(tableName="agents",indices=[Index(value=["key"],unique=true)])
 data class AgentEntity(@PrimaryKey(autoGenerate=true) val id:Long=0,val key:String,val displayName:String,val specialty:String,val status:String="PLANNED",val permissionsJson:String="[]")
 @Entity(tableName="audit_events",indices=[Index("createdAt"),Index("action")])
