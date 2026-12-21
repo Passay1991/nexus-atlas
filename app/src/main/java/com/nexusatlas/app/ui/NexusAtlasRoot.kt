@@ -17,9 +17,9 @@ import kotlinx.coroutines.launch
 @Composable fun NexusAtlasRoot(database:NexusDatabase,authenticator:AdminAuthenticator){
  var unlocked by remember{mutableStateOf(false)}
  var configured by remember{mutableStateOf(authenticator.isConfigured())}
- if(!unlocked) AdminGate(configured,{pin->val ok=authenticator.setup(pin.toCharArray());configured=authenticator.isConfigured();unlocked=ok},{pin->unlocked=authenticator.verify(pin.toCharArray())}) else AdminDashboard(database)
+ if(!unlocked) AdminGate(configured,authenticator,{pin->val ok=authenticator.setup(pin.toCharArray());configured=authenticator.isConfigured();unlocked=ok},{pin->unlocked=authenticator.verify(pin.toCharArray())}) else AdminDashboard(database)
 }
-@Composable private fun AdminGate(configured:Boolean,onSetup:(String)->Unit,onUnlock:(String)->Unit){
+@Composable private fun AdminGate(configured:Boolean,authenticator:AdminAuthenticator,onSetup:(String)->Unit,onUnlock:(String)->Unit){
  var pin by remember{mutableStateOf("")};var confirmation by remember{mutableStateOf("")};var error by remember{mutableStateOf("")}
  Column(Modifier.fillMaxSize().padding(24.dp),verticalArrangement=Arrangement.Center){
   Text("NEXUS ATLAS",style=MaterialTheme.typography.headlineLarge)
