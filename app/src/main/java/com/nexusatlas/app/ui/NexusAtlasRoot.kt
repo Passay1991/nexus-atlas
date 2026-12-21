@@ -50,7 +50,7 @@ import kotlinx.coroutines.launch
  }
  Column(Modifier.fillMaxSize()){
   Text("NEXUS ATLAS",style=MaterialTheme.typography.headlineSmall,modifier=Modifier.padding(16.dp))
-  val tabs=listOf("Visão geral","Chat","CRM","Agentes","Aprovações")
+  val tabs=listOf("Visão geral","Chat","CRM","Conhecimento","Agentes","Aprovações")
   ScrollableTabRow(selectedTabIndex=tabs.indexOf(selected).coerceAtLeast(0)){tabs.forEach{tab->Tab(selected==tab,{selected=tab},text={Text(tab)})}}
   when(selected){
    "Chat"->Column(Modifier.weight(1f).padding(16.dp)){
@@ -72,6 +72,7 @@ import kotlinx.coroutines.launch
     }
    }
    "CRM"->CrmScreen(dao)
+   "Conhecimento"->KnowledgeScreen(dao)
    "Agentes"->LazyColumn(Modifier.weight(1f).padding(16.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){items(agents,key={it.id}){agent->ListItem(headlineContent={Text(agent.displayName)},supportingContent={Text(agent.specialty)},trailingContent={AssistChip(onClick={},label={Text(agent.status)})})}}
    "Aprovações"->{
     val approvals by dao.observeApprovals().collectAsState(initial=emptyList())
