@@ -33,8 +33,8 @@ import kotlinx.coroutines.launch
    items(leads,key={it.id}){lead->
     ElevatedCard{Column(Modifier.padding(12.dp)){
      Text(lead.name.ifBlank{"Sem nome"},style=MaterialTheme.typography.titleSmall)
-     if(lead.email.isNotBlank())Text(lead.email)
-     if(lead.phone.isNotBlank())Text(lead.phone)
+     if(!lead.email.isNullOrBlank())Text(lead.email)
+     if(!lead.phone.isNullOrBlank())Text(lead.phone)
      Text("Permissão: ${lead.permissionStatus} · Opt-out: ${if(lead.optOut)"sim" else "não"}",style=MaterialTheme.typography.labelSmall)
     }}
    }
