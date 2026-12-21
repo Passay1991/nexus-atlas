@@ -69,7 +69,7 @@ object LeadCsvImporter{
     if(!seen.add(identity)){duplicates++;continue}
     val permission=permissionValue(cell(row,"permission"))
     val optOut=truthy(cell(row,"optout"))||permission=="OPT_OUT"
-    batch+=LeadEntity(name=name,email=email,phone=phone,country=cell(row,"country").take(80),language=cell(row,"language").take(40),source=cell(row,"source").take(160),permissionStatus=permission,optOut=optOut)
+    batch+=LeadEntity(name=name,email=email.ifBlank{null},phone=phone.ifBlank{null},country=cell(row,"country").take(80),language=cell(row,"language").take(40),source=cell(row,"source").take(160),permissionStatus=permission,optOut=optOut)
     if(batch.size>=250)flush()
    }
    flush()
@@ -77,7 +77,7 @@ object LeadCsvImporter{
   }}
  }
  private fun find(headers:List<String>,vararg names:String):Int?{val aliases=names.map(::normalizeHeader).toSet();return headers.indexOfFirst{it in aliases}.takeIf{it>=0}}
- private fun normalizeHeader(value:String):String=Normalizer.normalize(value.lowercase(Locale.ROOT),Normalizer.Form.NFD).replace("\\p{M}+".toRegex(),"").replace("[^a-z0-9]".toRegex(),"")
+ private fun normalizeHeader(value:String):String=Normalizer.normalize(value.trimStart('\uFEFF').lowercase(Locale.ROOT),Normalizer.Form.NFD).replace("\\p{M}+".toRegex(),"").replace("[^a-z0-9]".toRegex(),"")
  private fun truthy(value:String)=value.trim().lowercase(Locale.ROOT) in setOf("1","true","yes","sim","s","x")
  private fun permissionValue(value:String):String=when(value.trim().lowercase(Locale.ROOT)){
   "1","true","yes","sim","s","opt-in","optin","consentido"->"OPT_IN"
