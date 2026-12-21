@@ -50,7 +50,7 @@ import kotlinx.coroutines.launch
  }
  Column(Modifier.fillMaxSize()){
   Text("NEXUS ATLAS",style=MaterialTheme.typography.headlineSmall,modifier=Modifier.padding(16.dp))
-  val tabs=listOf("Visão geral","Chat","Agentes","Aprovações")
+  val tabs=listOf("Visão geral","Chat","CRM","Agentes","Aprovações")
   ScrollableTabRow(selectedTabIndex=tabs.indexOf(selected).coerceAtLeast(0)){tabs.forEach{tab->Tab(selected==tab,{selected=tab},text={Text(tab)})}}
   when(selected){
    "Chat"->Column(Modifier.weight(1f).padding(16.dp)){
@@ -71,7 +71,7 @@ import kotlinx.coroutines.launch
      }){Text("Enviar")}
     }
    }
-   "Agentes"->LazyColumn(Modifier.weight(1f).padding(16.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){items(agents,key={it.id}){agent->ListItem(headlineContent={Text(agent.displayName)},supportingContent={Text(agent.specialty)},trailingContent={AssistChip(onClick={},label={Text(agent.status)})})}}
+   "CRM"->CrmScreen(dao)\n   "Agentes"->LazyColumn(Modifier.weight(1f).padding(16.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){items(agents,key={it.id}){agent->ListItem(headlineContent={Text(agent.displayName)},supportingContent={Text(agent.specialty)},trailingContent={AssistChip(onClick={},label={Text(agent.status)})})}}
    "Aprovações"->{
     val approvals by dao.observeApprovals().collectAsState(initial=emptyList())
     LazyColumn(Modifier.weight(1f).padding(16.dp)){if(approvals.isEmpty())item{Text("Nenhuma aprovação pendente.")};items(approvals,key={it.id}){approval->Card(Modifier.padding(bottom=8.dp)){Column(Modifier.padding(12.dp)){Text(approval.actionType,style=MaterialTheme.typography.labelSmall);Text(approval.summary);Text("Pendente de decisão do administrador.",style=MaterialTheme.typography.bodySmall)}}}}
