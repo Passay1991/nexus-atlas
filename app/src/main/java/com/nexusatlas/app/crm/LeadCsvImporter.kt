@@ -69,7 +69,7 @@ object LeadCsvImporter{
     if(!seen.add(identity)){duplicates++;continue}
     val permission=permissionValue(cell(row,"permission"))
     val optOut=truthy(cell(row,"optout"))||permission=="OPT_OUT"
-    batch+=LeadEntity(name=name,email=email.ifBlank{null},phone=phone.ifBlank{null},country=cell(row,"country").take(80),language=cell(row,"language").take(40),source=cell(row,"source").take(160),permissionStatus=permission,optOut=optOut)
+    batch+=LeadEntity(name=name,email=email.takeIf{it.isNotBlank()},phone=phone.takeIf{it.isNotBlank()},country=cell(row,"country").take(80),language=cell(row,"language").take(40),source=cell(row,"source").take(160),permissionStatus=permission,optOut=optOut)
     if(batch.size>=250)flush()
    }
    flush()
