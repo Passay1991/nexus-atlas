@@ -15,4 +15,6 @@ import kotlinx.coroutines.flow.Flow
  @Insert suspend fun insertApproval(approval:ApprovalEntity):Long
  @Query("UPDATE approvals SET status = :status, reviewedAt = :reviewedAt WHERE id = :id") suspend fun reviewApproval(id:Long,status:String,reviewedAt:Long=System.currentTimeMillis())
  @Query("SELECT COUNT(*) FROM approvals WHERE status = 'PENDING'") fun observePendingApprovalCount():Flow<Int>
+ @Query("SELECT * FROM knowledge_records ORDER BY createdAt DESC") fun observeKnowledge():Flow<List<KnowledgeRecordEntity>>
+ @Insert suspend fun insertKnowledge(record:KnowledgeRecordEntity):Long
 }
